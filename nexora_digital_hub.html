@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10172a">
+<title>NEXORA — Digital Hub</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d33;--panel2:#1b2945;--text:#f4f7ff;--muted:#aab6d0;--blue:#6ea8ff;--mint:#55dfb2;--line:#2b3a59}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1a2d52 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{max-width:1100px;margin:auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.5px;font-size:1.15rem}.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3679ff,#8d6bff);font-size:21px}
+.pill{font-size:.75rem;color:#9ff4d7;border:1px solid #286d61;padding:5px 10px;border-radius:99px}
+main{max-width:1100px;margin:auto;padding:12px 20px 60px}
+.hero{padding:42px 0 30px}.eyebrow{color:var(--mint);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.75rem}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.03;margin:12px 0;background:linear-gradient(90deg,#fff,#9dc5ff 60%,#b8a1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:620px;font-size:1.05rem}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}nav a{color:var(--text);text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:8px 13px;border-radius:99px;font-size:.9rem}
+.section-title{margin:35px 0 14px;font-size:1.35rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #0002}
+.card h3{margin:5px 0 3px}.card p,.muted{color:var(--muted);font-size:.92rem}.emoji{font-size:1.8rem}
+button,.btn{border:0;border-radius:11px;background:linear-gradient(135deg,#397cff,#755cff);color:white;padding:10px 14px;font-weight:700;cursor:pointer;margin:5px 5px 0 0}
+button.secondary{background:#263653;border:1px solid #405476}button:hover{filter:brightness(1.12)}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #3b4c6d;border-radius:10px;background:#0d1629;color:var(--text);margin:7px 0;font:inherit}
+textarea{min-height:90px;resize:vertical}.result{padding:11px;background:#0d1629;border:1px solid var(--line);border-radius:10px;margin-top:9px;min-height:42px;overflow-wrap:anywhere}
+.game-actions{display:flex;flex-wrap:wrap;gap:5px}.stat{font-size:1.35rem;font-weight:800;color:var(--mint)}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+.small{font-size:.8rem;color:var(--muted)}.hidden{display:none}
+@media(max-width:560px){header{padding:16px}.hero{padding-top:28px}main{padding-left:15px;padding-right:15px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">✦</span> NEXORA</div>
+  <span class="pill">FREE DIGITAL HUB</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Explore • Play • Create</div>
+    <h1>Your Digital Universe.</h1>
+    <p class="lead">Mini games, useful tools and creative helpers — in one simple place. This is your first working NEXORA prototype.</p>
+    <nav>
+      <a href="#games">🎮 Games</a><a href="#tools">🧰 Tools</a><a href="#studio">✨ Prompt Studio</a>
+    </nav>
+  </section>
+
+  <section id="games">
+    <h2 class="section-title">🎮 Mini Games</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="emoji">🔢</div><h3>Guess the Number</h3>
+        <p>I'm thinking of a number from 1 to 20. Can you guess it?</p>
+        <input id="guessInput" type="number" min="1" max="20" placeholder="Enter 1–20">
+        <button onclick="checkGuess()">Check guess</button><button class="secondary" onclick="newGuess()">New game</button>
+        <div class="result" id="guessResult" aria-live="polite">Make your first guess!</div>
+      </article>
+      <article class="card">
+        <div class="emoji">✊</div><h3>Rock Paper Scissors</h3>
+        <p>Choose your move and play against the computer.</p>
+        <div class="game-actions">
+          <button onclick="playRps('Rock')">✊ Rock</button><button onclick="playRps('Paper')">✋ Paper</button><button onclick="playRps('Scissors')">✌️ Scissors</button>
+        </div>
+        <div class="result" id="rpsResult" aria-live="polite">Ready when you are.</div>
+      </article>
+      <article class="card">
+        <div class="emoji">⚡</div><h3>Quick Click Challenge</h3>
+        <p>Click the button as many times as you can. Try to beat your score!</p>
+        <div class="stat" id="clickScore">0 clicks</div>
+        <button onclick="addClick()">CLICK ME!</button><button class="secondary" onclick="resetClicks()">Reset</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2 class="section-title">🧰 Useful Tools</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="emoji">📝</div><h3>Word & Character Counter</h3>
+        <p>Count words, characters and sentences in your text.</p>
+        <textarea id="countText" placeholder="Type or paste your text here..." oninput="countText()"></textarea>
+        <div class="result" id="countResult">0 words · 0 characters · 0 sentences</div>
+      </article>
+      <article class="card">
+        <div class="emoji">➗</div><h3>Simple Calculator</h3>
+        <p>Do basic calculations. Use numbers and + − × ÷.</p>
+        <input id="calcInput" inputmode="decimal" placeholder="Example: (25 + 5) * 2">
+        <button onclick="calculate()">Calculate</button>
+        <div class="result" id="calcResult">Your answer will appear here.</div>
+        <p class="small">For safety, this calculator accepts only basic arithmetic.</p>
+      </article>
+      <article class="card">
+        <div class="emoji">🎨</div><h3>Colour Palette Maker</h3>
+        <p>Generate a simple 3-colour palette for your next design.</p>
+        <button onclick="makePalette()">Generate palette</button>
+        <div id="palette" class="result">Your colours will appear here.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="studio">
+    <h2 class="section-title">✨ AI Prompt Studio</h2>
+    <div class="card">
+      <p>Build a clear prompt to use with an AI tool you are allowed to access. This helper creates the prompt; it does not generate an AI image by itself.</p>
+      <label for="subject">What do you want to create?</label>
+      <input id="subject" placeholder="Example: a poster for a fictional pizza shop">
+      <label for="style">Choose a style</label>
+      <select id="style"><option>Modern and professional</option><option>Cinematic and realistic</option><option>Colourful and playful</option><option>Minimal and clean</option><option>Futuristic and technology-inspired</option></select>
+      <label for="details">Extra details (optional)</label>
+      <textarea id="details" placeholder="Colours, mood, layout, audience..."></textarea>
+      <button onclick="buildPrompt()">Build my prompt</button>
+      <div class="result" id="promptResult">Your prompt will appear here.</div>
+      <button class="secondary" onclick="copyPrompt()">Copy prompt</button>
+      <span id="copyStatus" class="small" aria-live="polite"></span>
+    </div>
+  </section>
+  <p class="small" style="margin-top:25px">NEXORA is a beginner project. No account, payment or API key is needed for these built-in features. AI generation requires a separate eligible AI service.</p>
+</main>
+<footer>© 2026 NEXORA • Built as a free learning project</footer>
+<script>
+let secret=Math.floor(Math.random()*20)+1;
+function newGuess(){secret=Math.floor(Math.random()*20)+1;document.getElementById('guessInput').value='';document.getElementById('guessResult').textContent='New number selected. Try again!';}
+function checkGuess(){const v=Number(document.getElementById('guessInput').value),r=document.getElementById('guessResult');if(!Number.isInteger(v)||v<1||v>20){r.textContent='Please enter a whole number from 1 to 20.';return;}if(v===secret){r.textContent='🎉 Correct! You got it. Start a new game to play again.';}else if(v<secret){r.textContent='Too low! Try a bigger number.';}else{r.textContent='Too high! Try a smaller number.';}}
+function playRps(user){const choices=['Rock','Paper','Scissors'],cpu=choices[Math.floor(Math.random()*3)];let outcome=user===cpu?'It is a tie!':((user==='Rock'&&cpu==='Scissors')||(user==='Paper'&&cpu==='Rock')||(user==='Scissors'&&cpu==='Paper'))?'You win! 🎉':'Computer wins this round.';document.getElementById('rpsResult').textContent=`You: ${user} · Computer: ${cpu}. ${outcome}`;}
+let clicks=0;function addClick(){clicks++;document.getElementById('clickScore').textContent=clicks+' clicks';}function resetClicks(){clicks=0;document.getElementById('clickScore').textContent='0 clicks';}
+function countText(){const t=document.getElementById('countText').value.trim();const words=t?t.split(/\s+/).length:0;const chars=document.getElementById('countText').value.length;const sentences=t?(t.match(/[.!?]+(?=\s|$)/g)||[]).length:0;document.getElementById('countResult').textContent=`${words} words · ${chars} characters · ${sentences} sentences`;}
+function calculate(){const s=document.getElementById('calcInput').value.trim(),r=document.getElementById('calcResult');if(!s){r.textContent='Enter a calculation first.';return;}if(!/^[0-9+\-*/().%\s]+$/.test(s)){r.textContent='Only numbers and basic arithmetic symbols are allowed.';return;}try{const val=Function('"use strict";return ('+s+')')();r.textContent=Number.isFinite(val)?'Answer: '+val:'Please check your calculation.';}catch(e){r.textContent='Invalid calculation. Check your brackets and symbols.';}}
+function randHex(){return '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0').toUpperCase();}
+function makePalette(){const colors=[randHex(),randHex(),randHex()];document.getElementById('palette').innerHTML=colors.map(c=>`<span style="display:inline-block;background:${c};color:white;padding:15px 12px;border-radius:9px;margin:4px;font-weight:700">${c}</span>`).join('');}
+let latestPrompt='';function buildPrompt(){const subject=document.getElementById('subject').value.trim();if(!subject){document.getElementById('promptResult').textContent='First describe what you want to create.';return;}const style=document.getElementById('style').value,details=document.getElementById('details').value.trim();latestPrompt=`Create ${subject}. Style: ${style}. ${details?'Additional details: '+details+'. ':''}Make the result clear, polished, original and suitable for its intended audience. Check spelling and keep all text readable.`;document.getElementById('promptResult').textContent=latestPrompt;document.getElementById('copyStatus').textContent='';}
+async function copyPrompt(){const status=document.getElementById('copyStatus');if(!latestPrompt){status.textContent=' Build a prompt first.';return;}try{await navigator.clipboard.writeText(latestPrompt);status.textContent=' Copied!';}catch(e){status.textContent=' Select and copy the prompt manually.';}}
+</script>
+</body>
+</html>
